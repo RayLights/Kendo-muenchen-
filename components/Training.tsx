@@ -1,9 +1,10 @@
 import { site } from "@/lib/site";
 import type { Content } from "@/lib/content";
+import ClickToLoad, { type EmbedText } from "./ClickToLoad";
 import Section from "./Section";
 import { ArrowRightIcon, ClockIcon, PinIcon } from "./Icons";
 
-export default function Training({ c }: { c: Content["training"] }) {
+export default function Training({ c, embed }: { c: Content["training"]; embed: EmbedText }) {
   const { location } = site;
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
     location.mapsQuery
@@ -78,11 +79,11 @@ export default function Training({ c }: { c: Content["training"] }) {
           </div>
 
           <div className="mt-5 overflow-hidden rounded-xl border border-line">
-            <iframe
+            <ClickToLoad
               title={c.mapTitle}
               src={mapSrc}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              provider="Google Maps"
+              text={embed}
               className="h-64 w-full"
             />
           </div>

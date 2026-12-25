@@ -55,11 +55,11 @@ export default async function Home({
         <Glossary c={c.glossary} />
         <Gallery c={c.gallery} />
         <Trainers c={c.trainers} />
-        <Training c={c.training} />
+        <Training c={c.training} embed={c.embed} />
         <BeginnerCoach c={c.beginnerCoach} />
         <BeginnerCourse c={c.beginnerCourse} />
-        <Calendar c={c.calendar} />
-        <Social c={c.social} />
+        <Calendar c={c.calendar} embed={c.embed} />
+        <Social c={c.social} embed={c.embed} />
         <Downloads c={c.downloads} />
         <FAQ c={c.faq} />
         <Contact c={c.contact} />

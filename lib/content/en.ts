@@ -206,6 +206,11 @@ const en: Content = {
     placeholderText:
       "As soon as the public Google Calendar is connected, all club dates will appear here automatically. Until then you'll find current dates on our social media channels.",
   },
+  embed: {
+    noteBefore: "When you load this content, data is sent to ",
+    noteAfter: ". See the privacy policy for details.",
+    load: "Load content",
+  },
   social: {
     eyebrow: "Social media",
     title: "Follow us",

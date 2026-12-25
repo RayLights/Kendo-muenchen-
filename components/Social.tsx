@@ -1,9 +1,10 @@
 import { site } from "@/lib/site";
 import type { Content } from "@/lib/content";
+import ClickToLoad, { type EmbedText } from "./ClickToLoad";
 import Section from "./Section";
 import { ArrowRightIcon, FacebookIcon, InstagramIcon } from "./Icons";
 
-export default function Social({ c }: { c: Content["social"] }) {
+export default function Social({ c, embed }: { c: Content["social"]; embed: EmbedText }) {
   const { instagram, facebook } = site.social;
 
   const fbPluginSrc =
@@ -57,15 +58,12 @@ export default function Social({ c }: { c: Content["social"] }) {
               {c.fbOpen} <ArrowRightIcon className="h-4 w-4" />
             </a>
           </div>
-          <iframe
+          <ClickToLoad
             title={c.fbLabel}
             src={fbPluginSrc}
+            provider="Facebook"
+            text={embed}
             className="h-[560px] w-full"
-            style={{ border: "none", overflow: "hidden" }}
-            scrolling="no"
-            frameBorder={0}
-            allow="encrypted-media"
-            loading="lazy"
           />
         </div>
       </div>

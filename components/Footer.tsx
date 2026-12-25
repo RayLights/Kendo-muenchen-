@@ -6,12 +6,12 @@ import { FacebookIcon, InstagramIcon } from "./Icons";
 export default function Footer({ c, locale }: { c: Content; locale: Locale }) {
   const year = new Date().getFullYear();
   const links = [
-    { href: "#ueber-uns", label: c.nav.ueberUns },
-    { href: "#trainer", label: c.nav.trainer },
-    { href: "#training", label: c.nav.training },
-    { href: "#anfaengerkurs", label: c.nav.anfaengerkurs },
-    { href: "#faq", label: c.nav.faq },
-    { href: "#downloads", label: c.nav.downloads },
+    { href: `/${locale}#ueber-uns`, label: c.nav.ueberUns },
+    { href: `/${locale}#trainer`, label: c.nav.trainer },
+    { href: `/${locale}#training`, label: c.nav.training },
+    { href: `/${locale}#anfaengerkurs`, label: c.nav.anfaengerkurs },
+    { href: `/${locale}#faq`, label: c.nav.faq },
+    { href: `/${locale}#downloads`, label: c.nav.downloads },
   ];
 
   return (

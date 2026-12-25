@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import type { Content } from "@/lib/content";
 import { locales, localeNames, type Locale } from "@/lib/i18n";
@@ -8,17 +9,19 @@ import { CloseIcon, FacebookIcon, InstagramIcon, MenuIcon } from "./Icons";
 
 export default function Header({ c, locale }: { c: Content; locale: Locale }) {
   const [open, setOpen] = useState(false);
+  // Same page in the other language, e.g. /de/impressum → /en/impressum
+  const subPath = usePathname().replace(/^\/[^/]+/, "");
 
   const navLinks = [
-    { href: "#ueber-uns", label: c.nav.ueberUns },
-    { href: "#begriffe", label: c.nav.begriffe },
-    { href: "#galerie", label: c.nav.galerie },
-    { href: "#trainer", label: c.nav.trainer },
-    { href: "#training", label: c.nav.training },
-    { href: "#anfaengerkurs", label: c.nav.anfaengerkurs },
-    { href: "#termine", label: c.nav.termine },
-    { href: "#downloads", label: c.nav.downloads },
-    { href: "#kontakt", label: c.nav.kontakt },
+    { href: `/${locale}#ueber-uns`, label: c.nav.ueberUns },
+    { href: `/${locale}#begriffe`, label: c.nav.begriffe },
+    { href: `/${locale}#galerie`, label: c.nav.galerie },
+    { href: `/${locale}#trainer`, label: c.nav.trainer },
+    { href: `/${locale}#training`, label: c.nav.training },
+    { href: `/${locale}#anfaengerkurs`, label: c.nav.anfaengerkurs },
+    { href: `/${locale}#termine`, label: c.nav.termine },
+    { href: `/${locale}#downloads`, label: c.nav.downloads },
+    { href: `/${locale}#kontakt`, label: c.nav.kontakt },
   ];
 
   const LanguageSwitcher = () => (
@@ -41,7 +44,7 @@ export default function Header({ c, locale }: { c: Content; locale: Locale }) {
         {locales.map((l) => (
           <li key={l}>
             <a
-              href={`/${l}`}
+              href={`/${l}${subPath}`}
               className={`block px-4 py-2 text-sm hover:bg-gold/10 ${
                 l === locale ? "font-bold text-coal" : "text-ink/80"
               }`}
@@ -57,7 +60,7 @@ export default function Header({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#start" className="flex items-center gap-3">
+        <a href={`/${locale}#start`} className="flex items-center gap-3">
           <span
             aria-hidden
             className="grid h-9 w-9 place-items-center rounded-full bg-coal font-display text-lg leading-none text-gold"
@@ -160,7 +163,7 @@ export default function Header({ c, locale }: { c: Content; locale: Locale }) {
               {locales.map((l) => (
                 <a
                   key={l}
-                  href={`/${l}`}
+                  href={`/${l}${subPath}`}
                   className={`text-sm ${
                     l === locale ? "font-bold text-coal" : "text-ink/70"
                   }`}

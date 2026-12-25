@@ -1,9 +1,10 @@
 import { site } from "@/lib/site";
 import type { Content } from "@/lib/content";
+import ClickToLoad, { type EmbedText } from "./ClickToLoad";
 import Section from "./Section";
 import { CalendarIcon } from "./Icons";
 
-export default function Calendar({ c }: { c: Content["calendar"] }) {
+export default function Calendar({ c, embed }: { c: Content["calendar"]; embed: EmbedText }) {
   const { calendarEmbedUrl, calendarIcalUrl } = site;
 
   return (
@@ -17,12 +18,12 @@ export default function Calendar({ c }: { c: Content["calendar"] }) {
       {calendarEmbedUrl ? (
         <div className="space-y-4">
           <div className="overflow-hidden rounded-2xl border border-line bg-paper shadow-sm">
-            <iframe
+            <ClickToLoad
               title={c.title}
               src={calendarEmbedUrl}
+              provider="Google Calendar"
+              text={embed}
               className="h-[36rem] w-full"
-              loading="lazy"
-              style={{ border: 0 }}
             />
           </div>
           {calendarIcalUrl && (

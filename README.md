@@ -13,6 +13,8 @@ gebaut mit [Next.js](https://nextjs.org) (App Router) und
   Problem der alten Seite) – inkl. HSTS-Header.
 - **Kalender-Anbindung**: öffentlicher Google-Kalender als Embed.
 - **Instagram & Facebook**: Verlinkung + Live-Facebook-Timeline (Page Plugin).
+- **Zwei-Klick-Lösung**: Google Maps, Google Kalender und Facebook laden erst
+  nach einem Klick (`components/ClickToLoad.tsx`).
 - **PDF-Downloads** (Satzung, Beitrittserklärung, Anträge …) aus `public/pdfs/`.
 - **Impressum & Datenschutz** als Vorlagen (Pflicht in DE).
 - SEO: Metadaten, Open Graph, `sitemap.xml`, `robots.txt`, strukturierte Daten.

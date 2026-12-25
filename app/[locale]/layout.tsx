@@ -5,6 +5,7 @@ import "../globals.css";
 import { site } from "@/lib/site";
 import { locales, isLocale, type Locale } from "@/lib/i18n";
 import { getContent } from "@/lib/content";
+import { localeAlternates } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -46,14 +47,7 @@ export async function generateMetadata({
       siteName: site.name,
     },
     twitter: { card: "summary_large_image", title: c.meta.title, description: c.meta.description },
-    alternates: {
-      canonical: `${site.url}/${locale}`,
-      languages: {
-        de: `${site.url}/de`,
-        en: `${site.url}/en`,
-        ja: `${site.url}/ja`,
-      },
-    },
+    alternates: localeAlternates(locale),
   };
 }
 
