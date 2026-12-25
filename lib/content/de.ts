@@ -211,6 +211,11 @@ const de: Content = {
     placeholderText:
       "Sobald der öffentliche Google-Kalender hinterlegt ist, erscheinen hier automatisch alle Vereinstermine. Bis dahin findest du aktuelle Termine auf unseren Social-Media-Kanälen.",
   },
+  embed: {
+    noteBefore: "Beim Laden dieses Inhalts werden Daten an ",
+    noteAfter: " übertragen. Mehr dazu in der Datenschutzerklärung.",
+    load: "Inhalt laden",
+  },
   social: {
     eyebrow: "Social Media",
     title: "Folge uns",

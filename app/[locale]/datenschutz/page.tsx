@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { localeAlternates } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Datenschutzerklärung" };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: "Datenschutzerklärung", alternates: localeAlternates(locale, "/datenschutz") };
+}
 
 export default async function Datenschutz({
   params,
@@ -55,8 +63,10 @@ export default async function Datenschutz({
             3. Eingebundene Dienste Dritter
           </h2>
           <p className="mt-2">
-            Auf dieser Seite werden Inhalte Dritter eingebunden. Dabei können
-            Daten an die jeweiligen Anbieter übertragen werden:
+            Auf dieser Seite werden Inhalte Dritter eingebunden. Karte, Kalender
+            und Facebook-Inhalte werden erst geladen, wenn Sie auf „Inhalt
+            laden“ klicken. Erst dann werden Daten an den jeweiligen Anbieter
+            übertragen:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-6">
             <li>Google Maps / Google Kalender (Google Ireland Ltd.)</li>

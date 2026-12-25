@@ -210,6 +210,11 @@ const ja: Content = {
     placeholderText:
       "公開用のGoogleカレンダーが設定されると、ここにすべての予定が自動的に表示されます。それまでは各SNSで最新情報をご覧ください。",
   },
+  embed: {
+    noteBefore: "このコンテンツを読み込むと、",
+    noteAfter: "にデータが送信されます。詳細はプライバシーポリシーをご覧ください。",
+    load: "コンテンツを読み込む",
+  },
   social: {
     eyebrow: "SNS",
     title: "フォローする",

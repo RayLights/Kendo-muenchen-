@@ -115,6 +115,8 @@ export interface Content {
     placeholderTitle: string;
     placeholderText: string;
   };
+  /** Note and button before a Google or Facebook embed loads. The provider name goes between the two note parts. */
+  embed: { noteBefore: string; noteAfter: string; load: string };
   social: {
     eyebrow: string;
     title: string;
